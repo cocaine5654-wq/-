@@ -1,189 +1,85 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Проверка безопасности...</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body, html {
-            width: 100%;
-            height: 100%;
-            background-color: #0f172a;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        #bait-screen {
-            text-align: center;
-            padding: 24px;
-            max-width: 360px;
-            background: #1e293b;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            z-index: 10;
-        }
-        #bait-screen h2 {
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-        #bait-screen p {
-            font-size: 14px;
-            color: #94a3b8;
-            margin-bottom: 24px;
-        }
-        #start-btn {
-            background: #22c55e;
-            color: #fff;
-            border: none;
-            padding: 14px 28px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-        }
-        #start-btn:active {
-            transform: scale(0.96);
-        }
-        #prank-screen {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #000000;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            overflow: hidden;
-        }
-        #eye-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-        .overlay-ui {
-            position: relative;
-            z-index: 2;
-            margin-top: auto;
-            margin-bottom: 45px;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 16px 20px;
-            border: 1px solid rgba(255, 30, 30, 0.5);
-            border-radius: 8px;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
-            max-width: 90%;
-        }
-        .alert-title {
-            color: #ff1e1e;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 0 0 12px rgba(255, 0, 0, 0.9);
-            animation: blink 0.5s infinite alternate;
-            margin-bottom: 6px;
-        }
-        @keyframes blink {
-            from { opacity: 1; }
-            to { opacity: 0.45; }
-        }
-        .alert-sub {
-            color: #e4e4e7;
-            font-size: 13px;
-            font-family: monospace;
-            line-height: 1.4;
-        }
-        .timer {
-            margin-top: 10px;
-            display: inline-block;
-            font-family: monospace;
-            font-size: 20px;
-            color: #ff1e1e;
-            border: 1px solid #ff1e1e;
-            padding: 4px 14px;
-            border-radius: 4px;
-            background: rgba(20, 0, 0, 0.8);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Проверка...</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body,html{width:100%;height:100%;background:#0f172a;color:#fff;font-family:sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#bait{text-align:center;padding:24px;max-width:340px;background:#1e293b;border-radius:16px}
+#bait h2{font-size:20px;margin-bottom:10px}
+#bait p{font-size:14px;color:#94a3b8;margin-bottom:20px}
+#btn{background:#22c55e;color:#fff;border:none;padding:14px;font-size:16px;font-weight:bold;border-radius:10px;width:100%;cursor:pointer}
+#prank{display:none;position:fixed;inset:0;background:#000;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:relative;z-index:2;margin-top:auto;margin-bottom:40px;text-align:center;background:rgba(0,0,0,0.8);padding:15px;border:1px solid #f00;border-radius:8px;width:90%;max-width:360px}
+.t1{color:#ff1e1e;font-size:22px;font-weight:900;animation:bl 0.5s infinite alternate;margin-bottom:6px}
+@keyframes bl{from{opacity:1}to{opacity:0.4}}
+.t2{color:#e4e4e7;font-size:13px;font-family:monospace}
+.tm{margin-top:10px;display:inline-block;font-family:monospace;font-size:20px;color:#ff1e1e;border:1px solid #ff1e1e;padding:4px 12px}
+</style>
 </head>
 <body>
-
-    <div id="bait-screen">
-        <h2>Подтвердите, что вы не робот</h2>
-        <p>Нажмите кнопку ниже, чтобы открыть медиафайл.</p>
-        <button id="start-btn">Продолжить</button>
-    </div>
-
-    <div id="prank-screen">
-        <canvas id="eye-canvas"></canvas>
-        <div class="overlay-ui">
-            <div class="alert-title">ТЕЛЕФОН ЗАБЛОКИРОВАН</div>
-            <div class="alert-sub">Доступ к системе ограничен. Громкость заблокирована.</div>
-            <div class="timer" id="countdown">00:59</div>
-        </div>
-    </div>
-
-    <audio id="bg-music" loop></audio>
-
-    <script>
-        const MUSIC_URL = "";
-
-        const startBtn = document.getElementById('start-btn');
-        const baitScreen = document.getElementById('bait-screen');
-        const prankScreen = document.getElementById('prank-screen');
-        const bgMusic = document.getElementById('bg-music');
-        const countdownEl = document.getElementById('countdown');
-        const canvas = document.getElementById('eye-canvas');
-        const ctx = canvas.getContext('2d');
-
-        function startAsciiEye() {
-            let w = canvas.width = window.innerWidth;
-            let h = canvas.height = window.innerHeight;
-
-            window.addEventListener('resize', () => {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            });
-
-            const chars = "01#@%&*+=:;.- ";
-            const codeSnippets = [
-                "SYS.LOCK(0x00F4);", "OVERRIDE_VOL = TRUE;", "ERR_ACCESS_DENIED",
-                "KERNEL_PANIC: 0x88", "TRACKING_ACTIVE...", "ROOT_BLOCKED",
-                "MEM_DUMP: [0x7FFF]", "EYE_PROTOCOL_INIT", "BYPASS_FAILED"
-            ];
-
-            let lookX = 0, lookY = 0;
-            let targetX = 0, targetY = 0;
-
-            setInterval(() => {
-                targetX = (Math.random() - 0.5) * 35;
-                targetY = (Math.random() - 0.5) * 18;
-            }, 900);
-
-            function draw() {
-                const bgGrad = ctx.createRadialGradient(w / 2, h * 0.42, 20, w / 2, h * 0.42, Math.max(w, h) * 0.7);
-                bgGrad.addColorStop(0, "#2b0000");
-                bgGrad.addColorStop(0.5, "#0d0000");
-                bgGrad.addColorStop(1, "#000000");
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, w, h);
-
-                ctx.font = "10px monospace";
-                ctx.fillStyl
+<div id="bait">
+<h2>Подтвердите, что вы не робот</h2>
+<p>Нажмите кнопку ниже, чтобы открыть медиафайл.</p>
+<button id="btn" onclick="go()">Продолжить</button>
+</div>
+<div id="prank">
+<canvas id="cv"></canvas>
+<div class="ui">
+<div class="t1">ТЕЛЕФОН ЗАБЛОКИРОВАН</div>
+<div class="t2">Доступ ограничен. Громкость заблокирована.</div>
+<div class="tm" id="tm">00:59</div>
+</div>
+</div>
+<audio id="au" loop></audio>
+<script>
+const MUSIC_URL = "music.mp3";
+function go(){
+document.getElementById('bait').style.display='none';
+document.getElementById('prank').style.display='flex';
+let d=document.documentElement;
+if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});
+if(navigator.vibrate)navigator.vibrate([300,100,300,100,500]);
+let au=document.getElementById('au');
+au.src=MUSIC_URL;au.volume=1;au.play().catch(()=>beat());
+say();setInterval(say,7000);
+let s=59;setInterval(()=>{s=s>0?s-1:59;document.getElementById('tm').textContent='00:'+(s<10?'0'+s:s)},1000);
+eye();
+}
+function say(){
+if('speechSynthesis'in window){
+window.speechSynthesis.cancel();
+let m=new SpeechSynthesisUtterance("Внимание! Ваш телефон заблокирован. Не пытайтесь изменить громкость.");
+m.lang='ru-RU';m.rate=0.88;m.pitch=0.55;window.speechSynthesis.speak(m);
+}}
+function beat(){
+let C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+let x=new C();setInterval(()=>{let o=x.createOscillator(),g=x.createGain();o.type='sawtooth';o.frequency.value=85;g.gain.value=0.3;o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+0.2)},450);
+}
+function eye(){
+let c=document.getElementById('cv'),x=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight;
+let ch="01#@%&*+=:;.- ",lx=0,ly=0,tx=0,ty=0;
+setInterval(()=>{tx=(Math.random()-0.5)*35;ty=(Math.random()-0.5)*18},900);
+function dr(){
+x.fillStyle='#080000';x.fillRect(0,0,w,h);
+lx+=(tx-lx)*0.12;ly+=(ty-ly)*0.12;
+let cx=w/2,cy=h*0.42,ew=Math.min(w*0.88,350),eh=ew*0.46;
+x.font='bold 7px monospace';x.textAlign='center';
+for(let py=cy-eh;py<=cy+eh;py+=7){
+for(let px=cx-ew/2;px<=cx+ew/2;px+=7){
+let nx=(px-cx)/(ew/2);if(Math.abs(nx)>=1)continue;
+let my=Math.cos(nx*Math.PI*0.5)*(eh*0.52),dy=py-cy;if(Math.abs(dy)>my)continue;
+let dx=px-(cx+lx),dy2=py-(cy+ly),dist=Math.hypot(dx,dy2),ir=eh*0.44,pr=ir*0.44;
+if(dist<pr){x.fillStyle=dx<-pr*0.25&&dy2<-pr*0.25?'#fff':'#050505';x.fillText(dx<-pr*0.25?'@':'.',px,py)}
+else if(dist<ir){x.fillStyle='#d10010';x.fillText(ch[Math.floor(Math.random()*6)],px,py)}
+else{x.fillStyle='#d4d4d8';x.fillText('#',px,py)}
+}}
+requestAnimationFrame(dr);
+}dr();
+}
+</script>
+</body>
+</html>
