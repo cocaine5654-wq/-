@@ -2,83 +2,231 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Проверка...</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none}
-body,html{width:100%;height:100%;background:#0f172a;color:#fff;font-family:sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#bait{text-align:center;padding:24px;max-width:340px;background:#1e293b;border-radius:16px}
-#bait h2{font-size:20px;margin-bottom:10px}
-#bait p{font-size:14px;color:#94a3b8;margin-bottom:20px}
-#btn{background:#22c55e;color:#fff;border:none;padding:14px;font-size:16px;font-weight:bold;border-radius:10px;width:100%;cursor:pointer}
-#prank{display:none;position:fixed;inset:0;background:#000;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-.ui{position:relative;z-index:2;margin-top:auto;margin-bottom:40px;text-align:center;background:rgba(0,0,0,0.8);padding:15px;border:1px solid #f00;border-radius:8px;width:90%;max-width:360px}
-.t1{color:#ff1e1e;font-size:22px;font-weight:900;animation:bl 0.5s infinite alternate;margin-bottom:6px}
-@keyframes bl{from{opacity:1}to{opacity:0.4}}
-.t2{color:#e4e4e7;font-size:13px;font-family:monospace}
-.tm{margin-top:10px;display:inline-block;font-family:monospace;font-size:20px;color:#ff1e1e;border:1px solid #ff1e1e;padding:4px 12px}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+body,html{width:100%;height:100%;background:#000;color:#fff;font-family:monospace;overflow:hidden}
+
+#s0{position:fixed;inset:0;background:#090d16;display:flex;align-items:center;justify-content:center;z-index:50}
+.box0{background:#131b2e;border:1px solid #1e293b;padding:26px 22px;border-radius:16px;text-align:center;width:88%;max-width:330px;font-family:sans-serif}
+.box0 h2{font-size:19px;margin-bottom:8px}
+.box0 p{font-size:13px;color:#94a3b8;margin-bottom:20px}
+.btn0{background:#22c55e;color:#fff;border:none;padding:15px;font-size:16px;font-weight:700;border-radius:10px;width:100%;cursor:pointer}
+
+#s1{display:none;position:fixed;inset:0;background:#000;flex-direction:column;justify-content:center;padding:20px;z-index:40}
+#logs{position:absolute;top:14%;left:14px;color:#b91c1c;font-size:11px;line-height:1.35;text-align:left}
+.eye-wrap{display:none;flex-direction:column;align-items:center;justify-content:center;z-index:2;margin-top:40px}
+.eye-svg{width:95px;height:52px;margin-bottom:8px;filter:drop-shadow(0 0 8px rgba(255,255,255,0.6))}
+.noticed{color:#fff;font-size:20px;font-weight:bold;letter-spacing:3px}
+
+#s2{display:none;position:fixed;inset:0;background:#990000;align-items:center;justify-content:center;z-index:30;padding:10px}
+#reaper{color:#fff;font-size:9.5px;line-height:1.05;font-weight:bold;white-space:pre;text-shadow:0 0 6px rgba(0,0,0,0.7);animation:shake 0.15s infinite}
+@keyframes shake{0%{transform:translate(0,0)}50%{transform:translate(-2px,2px)}100%{transform:translate(2px,-1px)}}
+
+/* Синий локер без переворота, ровно по экрану */
+#s3{display:none;position:fixed;inset:0;background:#0000aa;flex-direction:column;justify-content:space-between;padding:16px 12px 22px;z-index:20;color:#fff}
+.win-box{border:2px solid #fff;padding:14px 10px 10px;position:relative;margin-top:12px;background:#0000aa}
+.win-title{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;color:#0000aa;font-weight:bold;padding:1px 10px;font-size:12px;white-space:nowrap}
+.win-txt{font-size:11.5px;line-height:1.38;text-align:left;color:#e2e8f0}
+.win-txt b{color:#ffeb3b}
+.code-lbl{text-align:center;font-size:12px;margin-top:10px;color:#fff}
+.code-inp{width:100%;background:#fff;color:#000;font-size:20px;font-weight:bold;text-align:center;padding:6px;margin-top:6px;letter-spacing:4px;min-height:36px;border:2px solid #94a3b8}
+.err-msg{color:#ff4444;background:#000;font-size:11px;text-align:center;margin-top:5px;padding:2px;display:none;font-weight:bold}
+
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.key{background:#1e3a8a;border:1px solid #fff;color:#fff;padding:11px 0;font-size:16px;font-weight:bold;text-align:center;border-radius:4px}
+.key:active{background:#fff;color:#0000aa}
+.key-ent{grid-column:span 2;background:#15803d}
+.key-del{background:#b91c1c}
+.foot-info{display:flex;justify-content:space-between;font-size:10px;color:#93c5fd;margin-top:6px}
+
+#s4{display:none;position:fixed;inset:0;background:#052e16;flex-direction:column;align-items:center;justify-content:center;z-index:60;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<div id="bait">
-<h2>Подтвердите, что вы не робот</h2>
-<p>Нажмите кнопку ниже, чтобы открыть медиафайл.</p>
-<button id="btn" onclick="go()">Продолжить</button>
-</div>
-<div id="prank">
-<canvas id="cv"></canvas>
-<div class="ui">
-<div class="t1">ТЕЛЕФОН ЗАБЛОКИРОВАН</div>
-<div class="t2">Доступ ограничен. Громкость заблокирована.</div>
-<div class="tm" id="tm">00:59</div>
+
+<div id="s0">
+<div class="box0">
+<h2>Проверка безопасности</h2>
+<p>Нажмите кнопку ниже, чтобы открыть файл.</p>
+<button class="btn0" id="startBtn">Открыть</button>
 </div>
 </div>
-<audio id="au" loop></audio>
+
+<div id="s1">
+<div id="logs"></div>
+<div class="eye-wrap" id="eyeBox">
+<svg class="eye-svg" viewBox="0 0 120 65">
+<path d="M5 32 Q60 -15 115 32 Q60 80 5 32 Z" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="60" cy="32" r="19" fill="none" stroke="#fff" stroke-width="3.5"/>
+<circle cx="60" cy="32" r="9" fill="#fff"/>
+<circle cx="56" cy="28" r="3" fill="#000"/>
+</svg>
+<div class="noticed">ВАС ЗАМЕТИЛИ</div>
+</div>
+</div>
+
+<div id="s2">
+<div id="reaper">      .ed"""" """$$$$be.
+    -"           ^""**$$$e.
+  ."                   '$$$c
+ /                      "4$$b
+d  3                      $$$$
+$  *                   .$$$$$$
+.$  ^c           $$$$$e$$$$$$$$.
+d$L  4.         4$$$$$$$$$$$$$$b
+$$$$b ^ceeeee.  4$$ECL.F*$$$$$$$
+$$$$P d$$$$F $ $$$$$$$$$- $$$$$$
+3$$$F "$$$$b   $"$$$$$$$  $$$$*"
+ $$P"  "$$b   .$ $$$$$...e$$
+  *c    ..    $$ 3$$$$$$$$$$eF
+    %ce""    $$$  $$$$$$$$$$*
+     *$e.    *** d$$$$$"L$$
+      $$$      4J$$$$$% $$$
+     $"'$=e....$*$$**$bed$$"
+     $  * =        $  *$$$"
+     $   *         $   $$$
+     *   .         *   $P</div>
+</div>
+
+<div id="s3">
+<div class="win-box">
+<div class="win-title">Ваши файлы зашифрованы!</div>
+<div class="win-txt">
+Упс! Ваш смартфон подвергся действию телефонного блокировщика. Все личные данные, фото и системные разделы заблокированы.<br><br>
+Любые попытки перезагрузить телефон, сбросить настройки или закрыть систему приведут к потере данных.<br>
+У вас есть <b>24 часа</b> для ввода ключа разблокировки.
+</div>
+<div class="code-lbl">Введите код разблокировки:</div>
+<div class="code-inp" id="codeView">_</div>
+<div class="err-msg" id="errMsg">НЕВЕРНЫЙ КОД! ПОПРОБУЙТЕ СНОВА</div>
+</div>
+
+<div>
+<div class="kb">
+<div class="key" onclick="addK('1')">1</div>
+<div class="key" onclick="addK('2')">2</div>
+<div class="key" onclick="addK('3')">3</div>
+<div class="key" onclick="addK('A')">A</div>
+<div class="key" onclick="addK('4')">4</div>
+<div class="key" onclick="addK('5')">5</div>
+<div class="key" onclick="addK('6')">6</div>
+<div class="key" onclick="addK('M')">M</div>
+<div class="key" onclick="addK('7')">7</div>
+<div class="key" onclick="addK('8')">8</div>
+<div class="key" onclick="addK('9')">9</div>
+<div class="key" onclick="addK('#')">#</div>
+<div class="key key-del" onclick="delK()">Стереть</div>
+<div class="key" onclick="addK('0')">0</div>
+<div class="key key-ent" onclick="checkK()">Enter [Ввод]</div>
+</div>
+<div class="foot-info">
+<span>Current Device: MOBILE-LOCKED</span>
+<span id="tm">23:59:59</span>
+</div>
+</div>
+</div>
+
+<div id="s4">
+<h2 style="color:#4ade80;font-size:24px;margin-bottom:10px">СИСТЕМА РАЗБЛОКИРОВАНА</h2>
+<p style="color:#bbf7d0;font-size:14px">Код принят. Это был пранк, телефон в полном порядке!</p>
+</div>
+
+<audio id="au" loop preload="auto"></audio>
+
 <script>
+const PASS = "AM592#";
 const MUSIC_URL = "music.mp3";
-function go(){
-document.getElementById('bait').style.display='none';
-document.getElementById('prank').style.display='flex';
-let d=document.documentElement;
-if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});
-if(navigator.vibrate)navigator.vibrate([300,100,300,100,500]);
-let au=document.getElementById('au');
-au.src=MUSIC_URL;au.volume=1;au.play().catch(()=>beat());
-say();setInterval(say,7000);
-let s=59;setInterval(()=>{s=s>0?s-1:59;document.getElementById('tm').textContent='00:'+(s<10?'0'+s:s)},1000);
-eye();
-}
-function say(){
-if('speechSynthesis'in window){
+let curCode = "";
+
+const bootLines = [
+"Booting Android/iOS Kernel...",
+"Boot error: 0x03527737",
+"Boot error: 0x0266712",
+"Boot error: 0x02897591",
+"Boot error: 0x01447812",
+"Boot error: 0x0150974",
+"Memory section at address 0x0424* is locked!",
+"Service Unlocker stopped.",
+"* System blocked!"
+];
+
+function speak(txt){
+try{
+if('speechSynthesis' in window){
 window.speechSynthesis.cancel();
-let m=new SpeechSynthesisUtterance("Внимание! Ваш телефон заблокирован. Не пытайтесь изменить громкость.");
-m.lang='ru-RU';m.rate=0.88;m.pitch=0.55;window.speechSynthesis.speak(m);
-}}
-function beat(){
-let C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-let x=new C();setInterval(()=>{let o=x.createOscillator(),g=x.createGain();o.type='sawtooth';o.frequency.value=85;g.gain.value=0.3;o.connect(g);g.connect(x.destination);o.start();o.stop(x.currentTime+0.2)},450);
+let u = new SpeechSynthesisUtterance(txt);
+let vs = window.speechSynthesis.getVoices().filter(v=>v.lang.includes('ru'));
+let mv = vs.find(v=>/male|dmitry|yuri|pavel|maxim|aleksandr|муж/i.test(v.name)) || vs[vs.length-1];
+if(mv) u.voice = mv;
+u.lang = 'ru-RU';
+u.rate = 0.85;
+u.pitch = 0.1;
+u.volume = 0.5;
+window.speechSynthesis.speak(u);
 }
-function eye(){
-let c=document.getElementById('cv'),x=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight;
-let ch="01#@%&*+=:;.- ",lx=0,ly=0,tx=0,ty=0;
-setInterval(()=>{tx=(Math.random()-0.5)*35;ty=(Math.random()-0.5)*18},900);
-function dr(){
-x.fillStyle='#080000';x.fillRect(0,0,w,h);
-lx+=(tx-lx)*0.12;ly+=(ty-ly)*0.12;
-let cx=w/2,cy=h*0.42,ew=Math.min(w*0.88,350),eh=ew*0.46;
-x.font='bold 7px monospace';x.textAlign='center';
-for(let py=cy-eh;py<=cy+eh;py+=7){
-for(let px=cx-ew/2;px<=cx+ew/2;px+=7){
-let nx=(px-cx)/(ew/2);if(Math.abs(nx)>=1)continue;
-let my=Math.cos(nx*Math.PI*0.5)*(eh*0.52),dy=py-cy;if(Math.abs(dy)>my)continue;
-let dx=px-(cx+lx),dy2=py-(cy+ly),dist=Math.hypot(dx,dy2),ir=eh*0.44,pr=ir*0.44;
-if(dist<pr){x.fillStyle=dx<-pr*0.25&&dy2<-pr*0.25?'#fff':'#050505';x.fillText(dx<-pr*0.25?'@':'.',px,py)}
-else if(dist<ir){x.fillStyle='#d10010';x.fillText(ch[Math.floor(Math.random()*6)],px,py)}
-else{x.fillStyle='#d4d4d8';x.fillText('#',px,py)}
-}}
-requestAnimationFrame(dr);
-}dr();
+}catch(e){}
+}
+
+document.getElementById('startBtn').onclick = function(){
+try{let d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});}catch(e){}
+document.getElementById('s0').style.display = 'none';
+document.getElementById('s1').style.display = 'flex';
+
+let au = document.getElementById('au');
+try{au.src=MUSIC_URL;au.volume=0.45;au.play().catch(()=>{});}catch(e){}
+
+let logsEl = document.getElementById('logs');
+let idx = 0;
+let logInt = setInterval(()=>{
+if(idx < bootLines.length){
+logsEl.innerHTML += bootLines[idx] + "<br>";
+idx++;
+} else {
+clearInterval(logInt);
+document.getElementById('eyeBox').style.display = 'flex';
+try{if(navigator.vibrate)navigator.vibrate(200);}catch(e){}
+speak("Вас заметили.");
+
+setTimeout(()=>{
+document.getElementById('s1').style.display = 'none';
+document.getElementById('s2').style.display = 'flex';
+try{if(navigator.vibrate)navigator.vibrate([300,100,400]);}catch(e){}
+speak("Внимание! Ваш телефон заблокирован. Не пытайтесь выключить устройство, не то будет хуже.");
+
+setTimeout(()=>{
+document.getElementById('s2').style.display = 'none';
+document.getElementById('s3').style.display = 'flex';
+}, 3200);
+}, 2500);
+}
+}, 220);
+};
+
+function addK(ch){
+if(curCode.length < 10){
+curCode += ch;
+document.getElementById('codeView').textContent = curCode;
+document.getElementById('errMsg').style.display = 'none';
+}
+}
+function delK(){
+curCode = curCode.slice(0, -1);
+document.getElementById('codeView').textContent = curCode || "_";
+}
+function checkK(){
+if(curCode === PASS){
+try{let au=document.getElementById('au');au.pause();}catch(e){}
+try{window.speechSynthesis.cancel();}catch(e){}
+document.getElementById('s3').style.display = 'none';
+document.getElementById('s4').style.display = 'flex';
+} else {
+document.getElementById('errMsg').style.display = 'block';
+try{if(navigator.vibrate)navigator.vibrate([150,50,150]);}catch(e){}
+curCode = "";
+document.getElementById('codeView').textContent = "_";
+}
 }
 </script>
 </body>
